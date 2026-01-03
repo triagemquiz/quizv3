@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Resultado</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="result-container">
+<h2>Resultado da Triagem</h2>
+<p class="approved">✅ Pagamento aprovado</p>
+
+<canvas id="grafico" width="300" height="300"></canvas>
+<div id="textoResultado"></div>
+
+<p class="legal">
+Este resultado é informativo e não substitui avaliação profissional.
+</p>
+</div>
+
+<script>
+const score = parseInt(localStorage.getItem("resultadoQuiz") || 0);
+const max = 120;
+const perc = Math.round((score / max) * 100);
+
+let cor = perc < 35 ? "#4CAF50" : perc < 65 ? "#FFC107" : "#F44336";
+let texto =
+perc < 35 ? "Indícios leves observados." :
+perc < 65 ? "Indícios moderados. Atenção recomendada." :
+"Indícios elevados. Recomenda-se avaliação profissional.";
+
+document.getElementById("textoResultado").innerText = texto;
+
+new Chart(document.getElementById("grafico"), {
+type: "doughnut",
+data: {
+labels: ["Resultado", "Restante"],
+datasets: [{
+data: [perc, 100 - perc],
+backgroundColor: [cor, "#eee"]
+}]
+},
+options: {
+plugins: { legend: { display: false } },
+cutout: "70%"
+}
+});
+</script>
+</body>
+</html>

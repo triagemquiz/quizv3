@@ -1,0 +1,63 @@
+
+body {
+margin:0;
+font-family:'Poppins',Arial,sans-serif;
+background:#f4f6fb;
+color:#333;
+}
+
+.home {
+background:url('https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=1600&q=60') center/cover no-repeat;
+height:100vh;
+}
+
+.overlay {
+position:absolute;
+top:0;left:0;right:0;bottom:0;
+background:rgba(255,255,255,0.85);
+}
+
+.home-container {
+position:relative;
+max-width:700px;
+margin:auto;
+padding:60px;
+text-align:center;
+}
+
+.btn-primary {
+background:linear-gradient(135deg,#4e73df,#224abe);
+color:#fff;
+padding:15px 30px;
+border-radius:30px;
+text-decoration:none;
+font-weight:600;
+display:inline-block;
+margin-top:20px;
+}
+
+.quiz-container, .pay-container, .result-container {
+max-width:800px;
+margin:40px auto;
+background:#fff;
+padding:40px;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,0.1);
+}
+
+.approved {
+color:#2e7d32;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.price {
+font-size:20px;
+margin:20px 0;
+}
+
+.legal {
+font-size:13px;
+color:#666;
+margin-top:20px;
+}
